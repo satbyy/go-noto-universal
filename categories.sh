@@ -32,7 +32,7 @@ GoNotoAncient=(
     "NotoSansNandinagariSubset-Regular.ttf"
     "NotoSansOldSogdian-Regular.ttf"
     "NotoSansOldTurkic-Regular.ttf"
-    "NotoSansPhags-Pa-Regular.ttf"
+    "NotoSansPhagsPa-Regular.ttf" # // Updated to correct URL to avoid 403 Forbidden
     "NotoSansSharada-Regular.ttf"
     "NotoSansSiddham-Regular.ttf"
     "NotoSansSogdian-Regular.ttf"
@@ -391,7 +391,7 @@ GoNotoAsiaHistorical=(
     "NotoSansNandinagariSubset-Regular.ttf"
     "NotoSansOldSogdian-Regular.ttf"
     "NotoSansOldTurkic-Regular.ttf"
-    "NotoSansPhags-Pa-Regular.ttf"
+    "NotoSansPhagsPa-Regular.ttf" # // Updated to correct URL to avoid 403 Forbidden
     "NotoSansSharada-Regular.ttf"
     "NotoSansSiddham-Regular.ttf"
     "NotoSansSogdian-Regular.ttf"
@@ -456,7 +456,7 @@ GoNotoEastAsia=(
     "NotoSansMongolianSubset-Regular.ttf"
     "NotoSansOldSogdian-Regular.ttf"
     "NotoSansOldTurkic-Regular.ttf"
-    "NotoSansPhags-Pa-Regular.ttf"
+    "NotoSansPhagsPa-Regular.ttf" # // Updated to correct URL to avoid 403 Forbidden
     "NotoSansSogdian-Regular.ttf"
     "NotoSansSoyombo-Regular.ttf"
     "NotoSansZanabazarSquare-Regular.ttf"
