@@ -49,7 +49,7 @@ jobs:
             deactivate
 
       - name: Upload generated fonts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: GoNotoRegionalFonts.zip
           path: |
