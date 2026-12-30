@@ -35,13 +35,18 @@ edit_font_info() {
 collect_font_statistics() {
     cat << 'eof' > stats.py
 import sys
-from fontTools import ttLib;
-f = ttLib.TTFont(sys.argv[1]);
-try:
-    print('%d\t%d' % (f['maxp'].numGlyphs, f['GSUB'].table.LookupList.LookupCount));
-except:
-    # GSUB doesn't exist
-    print('%d\t%d' % (f['maxp'].numGlyphs, 0));
+from fontTools import ttLib
+
+f = ttLib.TTFont(sys.argv[1])
+maxp = f["maxp" if "maxp" in f else "MAXP"]
+glyphs = maxp.numGlyphs
+lookups = 0
+if "GSUB" in f:
+    gsub = f["GSUB"].table
+    ll = gsub.LookupList or getattr(gsub, "LookupList2", None)
+    if ll is not None:
+        lookups = ll.LookupCount
+print("%d\t%d" % (glyphs, lookups))
 f.close()
 eof
     printf "Font\tCodepoints\tGlyphs\tGSUB_Lookup_Count\n"
