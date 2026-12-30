@@ -8,14 +8,15 @@ download_url() {
     # Do not download if file already exists
     if [[ ! -e "$name" ]]; then
         for try in $(seq 1 "$max_retry"); do
-            wget -nv -O "$name" "$1"
-            if [[ $? -eq 0 ]]; then
-                break
+            if wget -nv -O "$name.part" "$1"; then
+                mv "$name.part" "$name"
+                return
             else
                 echo "Attempt $try/$max_retry to download $1"
                 sleep 10
             fi
         done
+        return 1
     fi
 }
 
