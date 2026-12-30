@@ -500,13 +500,43 @@ go_build() {
     done
 
     echo "Merging ${#input[@]} fonts..."
-    time "$VIRTUAL_ENV"/bin/pyftmerge --drop-tables+=MATH,vhea,vmtx \
+    # Drop vertical metrics in both cases: fonttools promotes vhea/vmtx to
+    # VHEA/VMTX when the merged glyph count exceeds 64k (e.g. Kurrent).
+    time "$VIRTUAL_ENV"/bin/pyftmerge --drop-tables+=MATH,vhea,vmtx,VHEA,VMTX \
          --verbose --output-file=../"$output" "${input[@]}"
 
-    # Copy line metrics from Noto Sans Regular
-    download_url "https://github.com/googlefonts/nototools/raw/main/nototools/substitute_linemetrics.py"
-    python3 ./substitute_linemetrics.py --output=../"$output" \
-            ../"$output" NotoSans-Regular.ttf
+    # Copy line metrics from Noto Sans Regular (supports hhea and beyond-64k HHEA)
+    python3 - "../$output" NotoSans-Regular.ttf <<'PY'
+from fontTools.ttLib import TTFont
+import sys
+out, ref = sys.argv[1], sys.argv[2]
+metrics_font = TTFont(ref)
+metrics = {
+    "ascent": metrics_font["hhea"].ascent,
+    "descent": metrics_font["hhea"].descent,
+    "usWinAscent": metrics_font["OS/2"].usWinAscent,
+    "usWinDescent": metrics_font["OS/2"].usWinDescent,
+    "sTypoAscender": metrics_font["OS/2"].sTypoAscender,
+    "sTypoDescender": metrics_font["OS/2"].sTypoDescender,
+    "sxHeight": metrics_font["OS/2"].sxHeight,
+    "sCapHeight": metrics_font["OS/2"].sCapHeight,
+    "sTypoLineGap": metrics_font["OS/2"].sTypoLineGap,
+}
+metrics_font.close()
+font = TTFont(out)
+hhea = font["hhea" if "hhea" in font else "HHEA"]
+hhea.ascent = metrics["ascent"]
+hhea.descent = metrics["descent"]
+font["OS/2"].usWinAscent = metrics["usWinAscent"]
+font["OS/2"].usWinDescent = metrics["usWinDescent"]
+font["OS/2"].sTypoAscender = metrics["sTypoAscender"]
+font["OS/2"].sTypoDescender = metrics["sTypoDescender"]
+font["OS/2"].sxHeight = metrics["sxHeight"]
+font["OS/2"].sCapHeight = metrics["sCapHeight"]
+font["OS/2"].sTypoLineGap = metrics["sTypoLineGap"]
+font.save(out)
+font.close()
+PY
 
     cd "$OLDPWD"
 
