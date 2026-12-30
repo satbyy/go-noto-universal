@@ -178,19 +178,25 @@ The only limitation is that Go Noto CJK Core does not support vertical text writ
 Font statistics are collected in tsv format (tab separated value) by the CI pipeline in every run
 and can be downloaded in build Artifacts.
 
-Statistics below correspond to release v5.1.
+Statistics below are from a local build on current `master`.
 
-| Go Noto Font               | Unicode blocks | Characters | Glyphs |
-|----------------------------|---------------:|-----------:|-------:|
-| GoNotoCurrent.ttf          |            197 |      32804 |  61207 |
-| GoNotoAncient.ttf          |            178 |      24556 |  32971 |
-| GoNotoEuropeAmericas.ttf   |            120 |      13391 |  53393 |
-| GoNotoAfricaMiddleEast.ttf |            128 |      16055 |  20429 |
-| GoNotoSouthAsia.ttf        |            119 |      11632 |  21184 |
-| GoNotoAsiaHistorical.ttf   |            124 |      11100 |  18457 |
-| GoNotoSouthEastAsia.ttf    |            112 |      10813 |  15044 |
-| GoNotoEastAsia.ttf         |            109 |      18710 |  24525 |
-| GoNotoCJKCore.ttf          |            107 |      41132 |  61658 |
+| Go Noto Font                    | Unicode blocks | Characters | Glyphs |
+|---------------------------------|---------------:|-----------:|-------:|
+| GoNotoCurrent-Regular.ttf       |            206 |      32531 |  61399 |
+| GoNotoCurrent-Bold.ttf          |            211 |      32557 |  61343 |
+| GoNotoKurrent-Regular.ttf       |            163 |      37562 |  65549 |
+| GoNotoKurrent-Bold.ttf          |            168 |      37588 |  65493 |
+| GoNotoAncient.ttf               |            187 |      24989 |  43171 |
+| GoNotoAncientSerif.ttf          |             67 |      10992 |  24433 |
+| GoNotoCurrentSerif.ttf          |             84 |       7136 |  14339 |
+| GoNotoEuropeAmericas.ttf        |            127 |      13683 |  62807 |
+| GoNotoAfricaMiddleEast.ttf      |            139 |      16347 |  19816 |
+| GoNotoSouthAsia.ttf             |            129 |      12671 |  20979 |
+| GoNotoAsiaHistorical.ttf        |            132 |      11370 |  19228 |
+| GoNotoSouthEastAsia.ttf         |            118 |      11101 |  15230 |
+| GoNotoEastAsia.ttf              |            113 |      19270 |  37462 |
+| GoNotoIndosphere.ttf            |            156 |      14551 |  25303 |
+| GoNotoCJKCore.ttf               |            118 |      44235 |  65240 |
 
 NotoSansSignWriting alone contributes about 37900 glyphs to GoNotoEuropeAmericas.ttf.
 
@@ -198,12 +204,12 @@ Note that each of the above include statistics of:
 
 | Upstream font       | Unicode blocks | Characters | Glyphs |
 |---------------------|---------------:|-----------:|-------:|
-| Noto Sans           |             37 |       2840 |   3748 |
-| Noto Sans Math      |             22 |       2472 |   2655 |
-| Noto Music          |              7 |        561 |    581 |
-| Noto Sans Symbols   |             15 |        840 |   1218 |
-| Noto Sans Symbols 2 |             37 |       2655 |   2674 |
-| Total               |            111 |       9368 |  10876 |
+| Noto Sans           |             41 |       2965 |   3884 |
+| Noto Sans Math      |             33 |       2919 |   2934 |
+| Noto Music          |              7 |        561 |    582 |
+| Noto Sans Symbols   |             15 |        840 |    846 |
+| Noto Sans Symbols 2 |             40 |       2641 |   2660 |
+| Total               |            136 |       9926 |  10906 |
 
 ## Caveats
 
