@@ -134,6 +134,34 @@ create_tibetan_subset() {
     _create_tibetan_subset "NotoSerifTibetan-Bold.ttf"
 }
 
+# create Grantha subset so that GSUB is not overflow'ed when merging
+# many historical scripts (drop ligature/alternate forms).
+create_grantha_subset() {
+    local input_font=NotoSansGrantha-Regular.ttf
+    local output_font="${input_font/-/Subset-}"
+    local exclude_regex='\.(liga|alt)'
+
+    cd cache/
+
+    if [[ ! -e "$output_font" ]]; then
+        download_url "${font_urls[$input_font]}"
+
+        echo "Creating a smaller subset of Grantha glyphs..."
+        local glyphs_file=grantha_glyphs.txt
+        "$VIRTUAL_ENV"/bin/ttx -o - -q -t GlyphOrder "$input_font" \
+                      | grep '<GlyphID ' | cut -f4 -d'"' \
+                      | grep -Ev "$exclude_regex" \
+                      > "$glyphs_file"
+        "$VIRTUAL_ENV"/bin/pyftsubset --passthrough-tables --notdef-outline \
+                      --layout-features='*' --glyph-names --no-layout-closure \
+                      --glyphs-file="$glyphs_file" "$input_font" --output-file="$output_font"
+    fi
+
+    python3 ../rename_font.py "$output_font" "Noto Grantha Subset" "NotoGranthaSubset"
+
+    cd "$OLDPWD"
+}
+
 # create Math subset to remove MATH table and MATH-specific glyphs
 create_math_subset() {
     local input_font=NotoSansMath-Regular.ttf

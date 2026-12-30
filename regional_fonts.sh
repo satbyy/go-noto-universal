@@ -16,6 +16,7 @@ mkdir -p cache/
 create_duployan_subset
 create_math_subset
 create_tibetan_subset
+create_grantha_subset
 create_indosphere_subset
 drop_vertical_tables NotoSerifDogra-Regular.ttf
 drop_vertical_tables NotoSansNandinagari-Regular.ttf

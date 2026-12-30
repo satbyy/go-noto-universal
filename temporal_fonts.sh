@@ -20,6 +20,7 @@ create_japanese_kana_subset
 create_korean_hangul_subset
 create_math_subset
 create_tibetan_subset
+create_grantha_subset
 create_go_noto_current_with_full_korean
 
 drop_vertical_tables NotoSansMongolian-Regular.ttf
