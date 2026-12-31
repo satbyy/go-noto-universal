@@ -557,8 +557,14 @@ go_build() {
     time "$VIRTUAL_ENV"/bin/pyftmerge --drop-tables+=MATH,vhea,vmtx,VHEA,VMTX \
          --verbose --output-file=../"$output" "${input[@]}"
 
-    # Copy line metrics from Noto Sans Regular (supports hhea and beyond-64k HHEA)
-    python3 - "../$output" NotoSans-Regular.ttf <<'PY'
+    # Copy line metrics from the matching Noto Sans weight (supports hhea and
+    # beyond-64k HHEA)
+    local metrics_font=NotoSans-Regular.ttf
+    if [[ "$output" == *-Bold.ttf ]]; then
+        metrics_font=NotoSans-Bold.ttf
+    fi
+
+    python3 - "../$output" "$metrics_font" <<'PY'
 from fontTools.ttLib import TTFont
 import sys
 out, ref = sys.argv[1], sys.argv[2]
