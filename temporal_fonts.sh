@@ -54,3 +54,6 @@ go_build GoNotoCurrentSerif.ttf "${GoNotoCurrentSerif[@]}"
 # GoNotoAncientSerif.ttf
 echo "Generating GoNotoAncientSerif.ttf. Current time: $(date)."
 go_build GoNotoAncientSerif.ttf "${GoNotoAncientSerif[@]}"
+
+# Variable weight fonts (Light / Regular / Bold in one file)
+./variable_fonts.sh

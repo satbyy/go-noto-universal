@@ -26,6 +26,11 @@ and download what you need. If you're unsure what to download, you probably need
 GoNotoKurrent-Regular.ttf[^1]. If you want better support for emoji and symbols, try
 GoNotoCurrent-Regular.ttf. A **bold** variant of the font is also available (-Bold.ttf).
 
+If you prefer a single font file with three weights, download **GoNotoKurrent-VF.ttf**
+(or **GoNotoCurrent-VF.ttf**). It offers Light (300), Regular (400) and Bold (700) via
+the `wght` axis; intermediate CSS weights snap to the nearest of these three. Fonts
+without an upstream variable version stay at Regular weight in all three instances.
+
 Development builds are available from [GitHub
 Actions](https://github.com/satbyy/go-noto-universal/actions) page. Click on any workflow with green
 checkmark ✅ (pipeline passed) and under "Artifacts", download "GoNotoTemporalFonts.zip" and
@@ -45,6 +50,7 @@ python3 -m venv venv_fonty
 source venv_fonty/bin/activate
 ./temporal_fonts.sh  # generates GoNotoAncient.ttf and GoNotoCurrent.ttf
 ./regional_fonts.sh  # generates GoNoto[AfricaMiddleEast|EuropeAmericas|...].ttf
+./variable_fonts.sh  # generates GoNotoKurrent-VF.ttf and GoNotoCurrent-VF.ttf
 deactivate
 ```
 
