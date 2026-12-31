@@ -245,3 +245,57 @@ declare -A font_urls=(
 #     echo "File does not exist: $font"
 #  fi
 # done
+
+# Variable fonts used to build the Light / Regular / Bold variable font
+declare -A variable_font_urls=(
+    ["NotoSans-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSans/unhinted/variable-ttf/NotoSans[wdth,wght].ttf
+    ["NotoSansArabic-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansArabic/unhinted/variable-ttf/NotoSansArabic[wdth,wght].ttf
+    ["NotoSansBengali-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansBengali/unhinted/variable-ttf/NotoSansBengali[wdth,wght].ttf
+    ["NotoSansDevanagari-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansDevanagari/unhinted/variable-ttf/NotoSansDevanagari[wdth,wght].ttf
+    ["NotoSansGujarati-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansGujarati/unhinted/variable-ttf/NotoSansGujarati[wdth,wght].ttf
+    ["NotoSansGunjalaGondi-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansGunjalaGondi/unhinted/variable-ttf/NotoSansGunjalaGondi[wght].ttf
+    ["NotoSansGurmukhi-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansGurmukhi/unhinted/variable-ttf/NotoSansGurmukhi[wdth,wght].ttf
+    ["NotoSansKannada-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansKannada/unhinted/variable-ttf/NotoSansKannada[wdth,wght].ttf
+    ["NotoSansMalayalam-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansMalayalam/unhinted/variable-ttf/NotoSansMalayalam[wdth,wght].ttf
+    ["NotoSansMeeteiMayek-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansMeeteiMayek/unhinted/variable-ttf/NotoSansMeeteiMayek[wght].ttf
+    ["NotoSansOlChiki-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansOlChiki/unhinted/variable-ttf/NotoSansOlChiki[wght].ttf
+    ["NotoSansOriya-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansOriya/unhinted/variable-ttf/NotoSansOriya[wdth,wght].ttf
+    ["NotoSansSinhala-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansSinhala/unhinted/variable-ttf/NotoSansSinhala[wdth,wght].ttf
+    ["NotoSansTamil-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansTamil/unhinted/variable-ttf/NotoSansTamil[wdth,wght].ttf
+    ["NotoSansTangsa-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansTangsa/unhinted/variable-ttf/NotoSansTangsa[wght].ttf
+    ["NotoSansTelugu-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansTelugu/unhinted/variable-ttf/NotoSansTelugu[wdth,wght].ttf
+    ["NotoSansThaana-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansThaana/unhinted/variable-ttf/NotoSansThaana[wght].ttf
+    ["NotoSerifTibetan-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSerifTibetan/unhinted/variable-ttf/NotoSerifTibetan[wght].ttf
+    ["NotoSerifToto-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSerifToto/unhinted/variable-ttf/NotoSerifToto[wght].ttf
+    ["NotoSansBalinese-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansBalinese/unhinted/variable-ttf/NotoSansBalinese[wght].ttf
+    ["NotoSansCham-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansCham/unhinted/variable-ttf/NotoSansCham[wght].ttf
+    ["NotoSansHanifiRohingya-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansHanifiRohingya/unhinted/variable-ttf/NotoSansHanifiRohingya[wght].ttf
+    ["NotoSansJavanese-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansJavanese/unhinted/variable-ttf/NotoSansJavanese[wght].ttf
+    ["NotoSansKayahLi-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansKayahLi/unhinted/variable-ttf/NotoSansKayahLi[wght].ttf
+    ["NotoSansKhmer-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansKhmer/unhinted/variable-ttf/NotoSansKhmer[wdth,wght].ttf
+    ["NotoSansLao-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansLao/unhinted/variable-ttf/NotoSansLao[wdth,wght].ttf
+    ["NotoSansMyanmar-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansMyanmar/unhinted/variable-ttf/NotoSansMyanmar[wdth,wght].ttf
+    ["NotoSansNewTaiLue-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansNewTaiLue/unhinted/variable-ttf/NotoSansNewTaiLue[wght].ttf
+    ["NotoSansSundanese-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansSundanese/unhinted/variable-ttf/NotoSansSundanese[wght].ttf
+    ["NotoSansTaiTham-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansTaiTham/unhinted/variable-ttf/NotoSansTaiTham[wght].ttf
+    ["NotoSansThai-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansThai/unhinted/variable-ttf/NotoSansThai[wdth,wght].ttf
+    ["NotoSansLisu-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansLisu/unhinted/variable-ttf/NotoSansLisu[wght].ttf
+    ["NotoSansArmenian-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansArmenian/unhinted/variable-ttf/NotoSansArmenian[wdth,wght].ttf
+    ["NotoSansCherokee-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansCherokee/unhinted/variable-ttf/NotoSansCherokee[wght].ttf
+    ["NotoSansGeorgian-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansGeorgian/unhinted/variable-ttf/NotoSansGeorgian[wdth,wght].ttf
+    ["NotoSansAdlam-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansAdlam/unhinted/variable-ttf/NotoSansAdlam[wght].ttf
+    ["NotoSansBassaVah-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansBassaVah/unhinted/variable-ttf/NotoSansBassaVah[wght].ttf
+    ["NotoSansHebrew-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansHebrew/unhinted/variable-ttf/NotoSansHebrew[wdth,wght].ttf
+    ["NotoSansSyriac-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansSyriac/unhinted/variable-ttf/NotoSansSyriac[wght].ttf
+    ["NotoSerifYezidi-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSerifYezidi/unhinted/variable-ttf/NotoSerifYezidi[wght].ttf
+    ["NotoSansEthiopic-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansEthiopic/unhinted/variable-ttf/NotoSansEthiopic[wdth,wght].ttf
+    ["NotoSansMedefaidrin-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansMedefaidrin/unhinted/variable-ttf/NotoSansMedefaidrin[wght].ttf
+    ["NotoSansSymbols-VF.ttf"]=https://cdn.jsdelivr.net/gh/notofonts/notofonts.github.io@main/fonts/NotoSansSymbols/unhinted/variable-ttf/NotoSansSymbols[wght].ttf
+)
+
+declare -A cjk_vf_urls=(
+    ["NotoSansCJKjp-VF.ttf"]=https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/Variable/TTF/NotoSansCJKjp-VF.ttf
+    ["NotoSansCJKkr-VF.ttf"]=https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/Variable/TTF/NotoSansCJKkr-VF.ttf
+    ["NotoSansCJKsc-VF.ttf"]=https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/Variable/TTF/NotoSansCJKsc-VF.ttf
+)
+
