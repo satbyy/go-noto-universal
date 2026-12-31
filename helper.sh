@@ -1,18 +1,18 @@
 #!/usr/bin/env bash -eu
 
 download_url() {
+    local url="$1"
+    local name="${2:-$(basename "$1")}"
     local max_retry=20
-    local name=''
-    name=$(basename "$1")
 
     # Do not download if file already exists
     if [[ ! -e "$name" ]]; then
         for try in $(seq 1 "$max_retry"); do
-            if wget -nv -O "$name.part" "$1"; then
+            if wget -nv -O "$name.part" "$url"; then
                 mv "$name.part" "$name"
                 return
             else
-                echo "Attempt $try/$max_retry to download $1"
+                echo "Attempt $try/$max_retry to download $url"
                 sleep 10
             fi
         done
@@ -164,6 +164,29 @@ create_grantha_subset() {
     fi
 
     python3 ../rename_font.py "$output_font" "Noto Grantha Subset" "NotoGranthaSubset"
+
+    cd "$OLDPWD"
+}
+
+# Google Fonts serves a static Bold only via its CSS API (no static Bold upstream).
+create_syriac_bold() {
+    local output_font=NotoSansSyriac-Bold.ttf
+    local css_url="https://fonts.googleapis.com/css2?family=Noto+Sans+Syriac:wght@700"
+    local font_url
+
+    if [[ -e "cache/$output_font" ]]; then
+        return
+    fi
+
+    cd cache/
+
+    font_url=$(wget -qO- "$css_url" | grep -oE 'https://fonts\.gstatic\.com/[^)]+\.ttf' | head -n1)
+    if [[ -z "$font_url" ]]; then
+        echo "ERROR: could not find Noto Sans Syriac Bold in Google Fonts CSS"
+        exit 1
+    fi
+
+    download_url "$font_url" "$output_font"
 
     cd "$OLDPWD"
 }
@@ -501,7 +524,7 @@ go_build() {
     cd cache/
     for font in "${input[@]}"; do
         if [[ ! -e "$font" ]]; then
-            download_url "${font_urls[$font]}"
+            download_url "${font_urls[$font]}" "$font"
         fi
     done
 

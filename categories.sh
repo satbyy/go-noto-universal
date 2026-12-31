@@ -265,7 +265,7 @@ GoNotoCurrentBold=(
     "NotoSansAdlam-Bold.ttf"
     "NotoSansBassaVah-Bold.ttf"
     "NotoSansHebrew-Bold.ttf"
-    "NotoSansSyriac-Black.ttf"
+    "NotoSansSyriac-Bold.ttf"
     "NotoSansSamaritan-Regular.ttf" # No bold
     "NotoSansMandaic-Regular.ttf" # No bold
     "NotoSerifYezidi-Bold.ttf"

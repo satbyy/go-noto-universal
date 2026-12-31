@@ -183,9 +183,9 @@ Statistics below are from a local build on current `master`.
 | Go Noto Font                    | Unicode blocks | Characters | Glyphs |
 |---------------------------------|---------------:|-----------:|-------:|
 | GoNotoCurrent-Regular.ttf       |            206 |      32531 |  61399 |
-| GoNotoCurrent-Bold.ttf          |            211 |      32557 |  61343 |
+| GoNotoCurrent-Bold.ttf          |            211 |      32557 |  61652 |
 | GoNotoKurrent-Regular.ttf       |            163 |      37562 |  65549 |
-| GoNotoKurrent-Bold.ttf          |            168 |      37588 |  65493 |
+| GoNotoKurrent-Bold.ttf          |            168 |      37588 |  65802 |
 | GoNotoAncient.ttf               |            187 |      24989 |  43171 |
 | GoNotoAncientSerif.ttf          |             67 |      10992 |  24433 |
 | GoNotoCurrentSerif.ttf          |             84 |       7136 |  14339 |
