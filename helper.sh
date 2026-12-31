@@ -223,12 +223,13 @@ create_math_subset() {
 # Unihan IICore 2005 is a small subset of CJK (~10k codepoints).
 # Recently it has been superseded by UnihanCore2020, which is double in size.
 create_cjk_unihan_core() {
-    local input_font=NotoSansCJKsc-Regular.otf
-    local subset_otf=GoNotoSansCJKscSubset-Regular.otf
-    local subset_ttf="${subset_otf/otf/ttf}"
-    local output_font=GoNotoCJKCore.ttf
     local subset_codepoints=unihan_core_2020.txt
     local codepoints=""
+
+    if [[ -e GoNotoCJKCore.ttf && -e GoNotoCJKCore-Bold.ttf ]]; then
+        echo "Not overwriting existing GoNotoCJKCore.ttf and GoNotoCJKCore-Bold.ttf."
+        return
+    fi
 
     codepoints+="U+2500-257F,"   # Box drawing
     codepoints+="U+2E80-2EFF,"   # CJK radicals supplement
@@ -254,11 +255,6 @@ create_cjk_unihan_core() {
     codepoints+="U+FF00-FFEF,"   # Halfwidth and fullwidth forms
     codepoints+="U+1F200-1F2FF," # Enclosed ideographic supplement
 
-    if [[ -e "$output_font" ]]; then
-        echo "Not overwriting existing font $output_font."
-        return
-    fi
-
     cd cache/
 
     download_url "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip"
@@ -273,25 +269,52 @@ create_cjk_unihan_core() {
     done >> "$subset_codepoints"
 
     sort --unique --output="$subset_codepoints" "$subset_codepoints"
-    download_url "https://github.com/googlefonts/noto-cjk/raw/main/Sans/OTF/SimplifiedChinese/$input_font"
-
-    echo "Generating font $subset_otf. Current time: $(date)."
-    "$VIRTUAL_ENV"/bin/pyftsubset "$input_font" \
-                  --unicodes-file="$subset_codepoints" --unicodes="$codepoints" \
-                  --recommended-glyphs --passthrough-tables --glyph-names \
-                  --layout-features='*' --output-file="$subset_otf"
-
-    # convert otf to ttf
-    echo "Generating font $subset_ttf. Current time: $(date)."
     download_url https://github.com/fonttools/fonttools/raw/main/Snippets/otf2ttf.py
-    python3 ./otf2ttf.py --post-format 2 -o "$subset_ttf" "$subset_otf"
 
     cd "$OLDPWD"
 
-    go_build "$output_font" \
-             NotoSans-Regular.ttf "$subset_ttf" NotoMusic-Regular.ttf \
-             NotoSansSymbols-Regular.ttf NotoSansSymbols2-Regular.ttf \
-             NotoSansMathSubset-Regular.ttf
+    local weight input_font subset_otf subset_ttf output_font lgc_font symbols_font
+    for weight in Regular Bold; do
+        if [[ "$weight" == "Regular" ]]; then
+            output_font=GoNotoCJKCore.ttf
+            lgc_font=NotoSans-Regular.ttf
+            symbols_font=NotoSansSymbols-Regular.ttf
+        else
+            output_font=GoNotoCJKCore-Bold.ttf
+            lgc_font=NotoSans-Bold.ttf
+            symbols_font=NotoSansSymbols-Bold.ttf
+        fi
+
+        if [[ -e "$output_font" ]]; then
+            echo "Not overwriting existing font $output_font."
+            continue
+        fi
+
+        input_font=NotoSansCJKsc-$weight.otf
+        subset_otf=GoNotoSansCJKscSubset-$weight.otf
+        subset_ttf="${subset_otf/otf/ttf}"
+
+        cd cache/
+
+        download_url "https://github.com/googlefonts/noto-cjk/raw/main/Sans/OTF/SimplifiedChinese/$input_font"
+
+        echo "Generating font $subset_otf. Current time: $(date)."
+        "$VIRTUAL_ENV"/bin/pyftsubset "$input_font" \
+                      --unicodes-file="$subset_codepoints" --unicodes="$codepoints" \
+                      --recommended-glyphs --passthrough-tables --glyph-names \
+                      --layout-features='*' --output-file="$subset_otf"
+
+        # convert otf to ttf
+        echo "Generating font $subset_ttf. Current time: $(date)."
+        python3 ./otf2ttf.py --post-format 2 -o "$subset_ttf" "$subset_otf"
+
+        cd "$OLDPWD"
+
+        go_build "$output_font" \
+                 "$lgc_font" "$subset_ttf" NotoMusic-Regular.ttf \
+                 "$symbols_font" NotoSansSymbols2-Regular.ttf \
+                 NotoSansMathSubset-Regular.ttf
+    done
 }
 
 _create_cjk_subset() {

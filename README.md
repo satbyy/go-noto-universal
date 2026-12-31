@@ -102,6 +102,7 @@ below refer to that spec.
 | GoNotoAsiaHistorical.ttf   | "South and Central Asia" - ch. 14 and 15                                                 |
 | GoNotoSouthEastAsia.ttf    | "Southeast Asia" - ch. 16 and "Indonesia and the Philippines" - ch 17                    |
 | GoNotoCJKCore.ttf          | [UnihanCore2020][3] subset of CJK (~20K ideographs). Use [Noto CJK][2] for full coverage |
+| GoNotoCJKCore-Bold.ttf     | Bold variant of GoNotoCJKCore.ttf                                                        |
 | GoNotoEastAsia.ttf         | "East Asia" - ch 18. everything other than Han (CJK)                                     |
 
 Each of the above fonts includes LGC (Latin-Greek-Cyrillic) as default, same coverage as `Noto Sans
@@ -199,6 +200,7 @@ Statistics below are from a local build on current `master`.
 | GoNotoEastAsia.ttf              |            113 |      19270 |  37462 |
 | GoNotoIndosphere.ttf            |            156 |      14551 |  25303 |
 | GoNotoCJKCore.ttf               |            118 |      44235 |  65240 |
+| GoNotoCJKCore-Bold.ttf          |            118 |      44235 |  65240 |
 
 NotoSansSignWriting alone contributes about 37900 glyphs to GoNotoEuropeAmericas.ttf.
 
