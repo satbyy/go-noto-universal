@@ -1,0 +1,33 @@
+name: REUSE lint
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+  schedule:
+    # Runs "At 12:00 everyday"
+    - cron: '0 12 * * *'
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Setup Python version
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install reuse
+        run: python3 -m pip install 'reuse == 6.3.0'
+
+      - name: Check REUSE compliance
+        run: reuse lint
