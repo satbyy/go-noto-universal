@@ -474,6 +474,22 @@ create_japanese_kana_subset() {
     _create_japanese_kana_subset NotoSansCJKjp-Bold.otf
 }
 
+# create a subset without the Latin letters, which NotoSans-Regular.ttf already has.
+_create_script_only_subset() {
+    local input_font="$1"
+    local codepoints="$2"
+    local output_font="${input_font/-/Subset-}"
+
+    cd cache/
+    if [[ ! -e "$output_font" ]]; then
+        download_url "${font_urls[$input_font]}"
+        "$VIRTUAL_ENV"/bin/pyftsubset --recommended-glyphs --passthrough-tables \
+                      --glyph-names --layout-features='*' \
+                      --unicodes="$codepoints" "$input_font" --output-file="$output_font"
+    fi
+    cd "$OLDPWD"
+}
+
 _create_go_noto_current_with_full_korean() {
     local weight="$1"
     local input=("${@:2}")  # list of fonts
@@ -488,6 +504,15 @@ _create_go_noto_current_with_full_korean() {
 
     # Replace Korean "Subset" with "Full" variant
     no_syms=("${no_syms[@]/NotoSansCJKkrSubset/NotoSansCJKkrFull}")
+
+    # Make space for Korean: use the variants without Latin letters
+    local common="U+0964-0965,U+1CD0-1CFF,U+200B-200D,U+25CC,U+A830-A839"
+    _create_script_only_subset "NotoSansKannada-$weight.ttf" "U+0C80-0CFF,$common"
+    _create_script_only_subset "NotoSansSinhala-$weight.ttf" "U+0D80-0DFF,U+111E0-111FF,$common"
+    _create_script_only_subset "NotoSansTelugu-$weight.ttf" "U+0C00-0C7F,$common"
+    no_syms=("${no_syms[@]/NotoSansKannada-/NotoSansKannadaSubset-}")
+    no_syms=("${no_syms[@]/NotoSansSinhala-/NotoSansSinhalaSubset-}")
+    no_syms=("${no_syms[@]/NotoSansTelugu-/NotoSansTeluguSubset-}")
 
     # remove null strings (i.e. '') generaged after find-replace
     no_syms=($(echo "${no_syms[@]}" | grep -o '[^[:space:]]\+'))
